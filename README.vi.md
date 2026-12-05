@@ -63,6 +63,8 @@ Nếu thiếu công cụ thì tiếp tục phần độc lập và ghi rõ kho�
 
 Tùy chọn `-InstallAllSkills` tải các phiên bản đã ghim của 11 repo trong danh mục và sao chép các thư mục skill được chọn vào cùng thư mục `.agents/skills` với `security-team`. Một repo có thể chứa nhiều skill; các bản trùng theo host và thư mục thử nghiệm được loại ra. Khi hai nguồn dùng cùng tên thư mục, script chọn nguồn đầu tiên và thông báo bỏ qua nguồn sau. Thư mục đã có, kể cả `security-team`, được bỏ qua mà không kiểm tra phiên bản hay ghi đè. Xem kết quả để biết mục nào bị bỏ qua hoặc lỗi. Có thể dùng `-Destination` để chọn nơi cài skill điều phối và thư mục skills chứa nó.
 
+Hai skill `triage` của Anthropic và YesWeHack được cài lần lượt thành `finding-triage` và `report-triage`, với tên trong metadata được điều chỉnh tương ứng. `finding-triage` kèm helper checkpoint gốc; quy trình của nó vẫn cần host tương thích, còn bài thử gốc cần toàn bộ harness. Nếu nâng cấp từ bản trước, thư mục `triage` cũ được giữ nguyên để bạn tự kiểm tra.
+
 Các phiên bản được ghim để cài chưa được kiểm chứng toàn bộ về khả năng thực thi. Script chỉ sao chép file skill, không cài dependency hoặc hook, cấu hình tích hợp hay chạy scanner. Một số skill cần cả repo, plugin theo host, công cụ hoặc dịch vụ bên ngoài; việc có file chưa chứng minh Codex nhận diện hoặc chạy được skill đó. Nếu tải lỗi thì skill điều phối có thể đã được cài; nếu sao chép lỗi thì một thư mục mới có thể chưa đầy đủ và cần kiểm tra trước khi chạy lại. Muốn tải đầy đủ source, dùng downloader riêng bên dưới.
 
 ### Cài cho một project

@@ -161,6 +161,8 @@ Request a report language explicitly if needed. The skill currently defaults to 
 
 The optional `-InstallAllSkills` switch downloads the pinned revisions of the eleven catalog repositories and copies the selected canonical skill directories into the same `.agents/skills` folder. Some repositories contain many skills; host-specific duplicates and test fixtures are excluded. When two sources use the same folder name, the first is selected and the later one is reported and skipped. Existing folders, including `security-team`, are skipped without checking their versions or overwriting them. Check the output for skips or errors. Use `-Destination` to choose the coordinator path and its parent skills folder.
 
+The Anthropic and YesWeHack `triage` skills are installed as `finding-triage` and `report-triage`, respectively, with their names adapted in the skill metadata. `finding-triage` includes the upstream checkpoint helper; its original workflow still requires compatible host features, and its smoke test needs a full harness checkout. An older `triage` folder is left untouched, so review it yourself if upgrading.
+
 The pinned installation revisions have not all been reviewed for executable compatibility. This copies skill files only: it does not install dependencies or hooks, configure integrations, or execute scanners. Some skills need a full repository checkout, host-specific plugin, external tools or services. Their presence does not prove Codex can discover or run them. A failed download can leave the coordinator installed; a failed copy can leave a partial new directory to inspect before retrying. For complete source repositories, use the separate downloader below.
 
 ### Project-local installation
