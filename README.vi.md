@@ -7,16 +7,16 @@
 <p align="center">Quy trình rà soát bảo mật theo project, do Codex điều phối.</p>
 <p align="center">
   <img src="https://img.shields.io/badge/host-Codex-222222?style=flat-square" alt="Nền tảng: Codex">
-  <img src="https://img.shields.io/badge/catalog-12_repositories-c5652a?style=flat-square" alt="Danh mục: 12 repository">
+  <img src="https://img.shields.io/badge/catalog-11_repositories-c5652a?style=flat-square" alt="Danh mục: 11 repository">
   <img src="https://img.shields.io/badge/default-report_only-555555?style=flat-square" alt="Mặc định: chỉ báo cáo">
 </p>
 <p align="center"><a href="README.md">English</a> · <strong>Tiếng Việt</strong></p>
 
 ---
 
-**Một skill để khảo sát project, tự chọn bộ công cụ bảo mật và tổ chức audit đúng thứ tự.** Bạn mô tả mục tiêu; Codex xem project cần gì, chọn từ 12 repo và tổng hợp bằng chứng thành một báo cáo.
+**Một skill để khảo sát project, tự chọn bộ công cụ bảo mật và tổ chức audit đúng thứ tự.** Bạn mô tả mục tiêu; Codex xem project cần gì, chọn từ 11 repo và tổng hợp bằng chứng thành một báo cáo.
 
-Đây là skill dạng hướng dẫn, có script hỗ trợ cài đặt và tải source. Nó không phải scanner độc lập, không tự chạy khi chưa có coding agent và chưa có adapter thực thi được kiểm thử cho toàn bộ 12 upstream.
+Đây là skill dạng hướng dẫn, có script hỗ trợ cài đặt và tải source. Nó không phải scanner độc lập, không tự chạy khi chưa có coding agent và chưa có adapter thực thi được kiểm thử cho toàn bộ 11 upstream.
 
 ## Bắt đầu nhanh trên Windows
 
@@ -33,18 +33,18 @@ Set-Location security-team
 & .\scripts\Install-Skill.ps1 -WhatIf
 & .\scripts\Install-Skill.ps1
 
-# Tải source của 12 repo vào Documents/Security-Toolkit.
-& .\scripts\Get-Toolkit.ps1 -WhatIf
-& .\scripts\Get-Toolkit.ps1
+# Tùy chọn: cài các skill chuyên biệt cạnh security-team.
+# Cần Python 3, Git và kết nối mạng.
+& .\scripts\Install-Skill.ps1 -InstallAllSkills -WhatIf
+& .\scripts\Install-Skill.ps1 -InstallAllSkills
 ```
 
-Script cài chỉ sao chép `skills/security-team` vào `~/.agents/skills/security-team`. Không sửa cấu hình hệ thống, cài hooks hay cài dependency. Nếu đích đã tồn tại, script dừng để tránh ghi đè. Có thể đọc source script trước khi chạy. Nếu PowerShell bị chính sách của tổ chức chặn, dùng cách sao chép thủ công phía dưới; không cần tắt chính sách bảo vệ.
+Mặc định script cài chỉ sao chép `skills/security-team` vào `~/.agents/skills/security-team`. Không sửa cấu hình hệ thống, cài hooks hay cài dependency. Nếu đích đã tồn tại, script dừng để tránh ghi đè. Có thể đọc source script trước khi chạy. Nếu PowerShell bị chính sách của tổ chức chặn, dùng cách sao chép thủ công phía dưới; không cần tắt chính sách bảo vệ.
 
 Mở project trong Codex rồi gửi:
 
 ```text
 $security-team khảo sát project hiện tại.
-Bộ công cụ nằm trong Documents/Security-Toolkit của tôi.
 Tự xác định cần dùng repo nào, thiếu dependency nào và thứ tự kiểm tra.
 Chỉ lập kế hoạch trước, chưa chạy scanner hoặc sửa source.
 ```
@@ -58,6 +58,12 @@ Nếu thiếu công cụ thì tiếp tục phần độc lập và ghi rõ kho�
 ```
 
 ## Cài đặt skill
+
+### Cài thêm skill chuyên biệt cùng thư mục
+
+Tùy chọn `-InstallAllSkills` tải các phiên bản đã ghim của 11 repo trong danh mục và sao chép các thư mục skill được chọn vào cùng thư mục `.agents/skills` với `security-team`. Một repo có thể chứa nhiều skill; các bản trùng theo host và thư mục thử nghiệm được loại ra. Khi hai nguồn dùng cùng tên thư mục, script chọn nguồn đầu tiên và thông báo bỏ qua nguồn sau. Thư mục đã có, kể cả `security-team`, được bỏ qua mà không kiểm tra phiên bản hay ghi đè. Xem kết quả để biết mục nào bị bỏ qua hoặc lỗi. Có thể dùng `-Destination` để chọn nơi cài skill điều phối và thư mục skills chứa nó.
+
+Các phiên bản được ghim để cài chưa được kiểm chứng toàn bộ về khả năng thực thi. Script chỉ sao chép file skill, không cài dependency hoặc hook, cấu hình tích hợp hay chạy scanner. Một số skill cần cả repo, plugin theo host, công cụ hoặc dịch vụ bên ngoài; việc có file chưa chứng minh Codex nhận diện hoặc chạy được skill đó. Nếu tải lỗi thì skill điều phối có thể đã được cài; nếu sao chép lỗi thì một thư mục mới có thể chưa đầy đủ và cần kiểm tra trước khi chạy lại. Muốn tải đầy đủ source, dùng downloader riêng bên dưới.
 
 ### Cài cho một project
 
@@ -89,7 +95,7 @@ Trên Windows cũng có thể dùng File Explorer để sao chép vào thư mụ
 
 Yêu cầu Codex đọc đường dẫn tuyệt đối đến `skills/security-team/SKILL.md`, rồi khảo sát project. Cách này cũng phù hợp khi muốn thử trước. Host khác có thể đọc phương pháp, nhưng quyền điều phối và tích hợp native của từng công cụ phải được đánh giá riêng; bản này được thiết kế với Codex điều phối.
 
-## Tải 12 repo: source khác với công cụ đã cài
+## Tải 11 repo: source khác với công cụ đã cài
 
 `Get-Toolkit.ps1` clone đầy đủ lịch sử Git thông thường và submodule, không dùng shallow clone. Script tạo manifest JSON chứa commit, đường dẫn và trạng thái từng repo; repo lỗi được ghi nhận và script tiếp tục tải những repo còn lại.
 
@@ -112,7 +118,6 @@ Có PowerShell 7 trên macOS/Linux thì có thể chạy script bằng `pwsh -Fi
 | Repo | Vai trò | Chuẩn bị khi được chọn |
 |---|---|---|
 | [cc-safety-net](https://github.com/kenryu42/cc-safety-net) | Bảo vệ thao tác của agent | Node.js theo yêu cầu upstream và tích hợp hooks đúng host; không phải scanner ứng dụng |
-| [agentguard](https://github.com/GoPlusSecurity/agentguard) | Đánh giá skill/plugin, bảo vệ agent | Runtime/package theo upstream; cloud và lịch chạy không bắt buộc cho việc đọc skill |
 | [claude-code-owasp](https://github.com/agamm/claude-code-owasp) | Checklist và tiêu chí đánh giá | Có thể đọc thư mục skill cùng tài liệu tham chiếu; không cần dịch vụ riêng để đọc |
 | [vbsec](https://github.com/tanviet12/vbsec) | Kiểm tra lỗi phổ biến | Skill và agent hỗ trợ; kiểm tra stack có nằm trong phạm vi hỗ trợ |
 | [Ghost Security](https://github.com/ghostsecurity/skills) | Secret, dependency, code, xác minh động | Cài công cụ cụ thể theo upstream; kiểm tra nhu cầu mạng, proxy và môi trường local/staging |
@@ -152,7 +157,7 @@ Không chạy đồng thời hai bộ hooks mà chưa kiểm tra tương thích.
 
 ```mermaid
 flowchart TD
-    A[Khảo sát project và quyền hiện có] --> B[Xét đủ 12 repo, chọn vai trò phù hợp]
+    A[Khảo sát project và quyền hiện có] --> B[Xét đủ 11 repo, chọn vai trò phù hợp]
     B --> C[Threat model và kế hoạch bao phủ]
     C --> D[Quét nền: secret, dependency, lỗi phổ biến]
     D --> E[Audit sâu và chuyên gia theo stack]
@@ -199,7 +204,7 @@ Chỉ ra nhận định nào còn thiếu căn cứ.
 | File | Nội dung |
 |---|---|
 | `project-profile.md` | Stack, snapshot source, bề mặt tấn công, giả định và phạm vi |
-| `audit-plan.md` | Quyết định dùng/bỏ qua đủ 12 repo, thứ tự và prerequisite |
+| `audit-plan.md` | Quyết định dùng/bỏ qua đủ 11 repo, thứ tự và prerequisite |
 | `coverage.json` | Phần đã kiểm tra, chưa kiểm tra, bị chặn và bằng chứng |
 | `findings.json` | Finding đã chuẩn hóa, trạng thái, nguồn, xác minh và bản vá |
 | `REPORT.md` | Kết quả tiếng Việt, lỗi ưu tiên, hạn chế và bước tiếp theo |
@@ -225,4 +230,4 @@ Trước khi cập nhật repo, kiểm tra `git status`; khi không có thay đ�
 
 Chạy `scripts/Test-Package.ps1` để kiểm tra cấu trúc, liên kết và danh mục. Xem [VALIDATION.md](VALIDATION.md) cho kết quả thực tế và [validation-scenarios.md](validation-scenarios.md) cho các ca nghiệm thu hành vi.
 
-Chưa kiểm thử end-to-end cả 12 upstream trên project thật. Danh mục là mô tả từ tài liệu, không phải chứng nhận chất lượng. Repo này không chứa source bên thứ ba và không có quan hệ đại diện chính thức với các tác giả upstream. Giấy phép của mỗi upstream áp dụng riêng. Repo hiện chưa chọn giấy phép phân phối cho phần nội dung riêng.
+Chưa kiểm thử end-to-end cả 11 upstream trên project thật. Danh mục là mô tả từ tài liệu, không phải chứng nhận chất lượng. Repo này không chứa source bên thứ ba và không có quan hệ đại diện chính thức với các tác giả upstream. Giấy phép của mỗi upstream áp dụng riêng. Repo hiện chưa chọn giấy phép phân phối cho phần nội dung riêng.

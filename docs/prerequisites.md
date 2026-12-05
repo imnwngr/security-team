@@ -1,6 +1,6 @@
 # Toolkit prerequisites and readiness
 
-Security Team is a Codex skill and a twelve-repository **routing catalog**. The coordinator can assess a project with Git, PowerShell and Codex access. Downloading toolkit sources does not activate upstream scanners, install dependencies, or enable hooks.
+Security Team is a Codex skill and a eleven-repository **routing catalog**. The coordinator can assess a project with Git, PowerShell and Codex access. Downloading toolkit sources does not activate upstream scanners, install dependencies, or enable hooks.
 
 Use the [routing catalog](../skills/security-team/references/catalog.md) to select relevant upstreams before installing anything. Check each repository's README, lockfiles, release notes, license and host support at the **checked-out commit**. Upstream requirements may change.
 
@@ -20,7 +20,6 @@ Do not equate source availability or methodology-only use with a verified scanne
 | Source | Verify before activation |
 |---|---|
 | [CC Safety Net](https://github.com/kenryu42/cc-safety-net) | Supported agent, Node.js requirements and hook changes. Protects agent actions; does not scan the application. |
-| [AgentGuard](https://github.com/GoPlusSecurity/agentguard) | Install method, local/cloud modes and optional hooks; review the guard itself. |
 | [OWASP Security Skill](https://github.com/agamm/claude-code-owasp) | Relevant framework controls and references; reading guidance does not require a scanner. |
 | [vbsec](https://github.com/tanviet12/vbsec) | Supported language/framework and agent; mark guidance-only use clearly. |
 | [Ghost Security](https://github.com/ghostsecurity/skills) | The selected secrets, dependency, code or dynamic module; binaries, connectivity and test target. |

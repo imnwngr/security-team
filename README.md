@@ -7,7 +7,7 @@
 <p align="center">Project-aware security reviews, coordinated by Codex.</p>
 <p align="center">
   <img src="https://img.shields.io/badge/host-Codex-222222?style=flat-square" alt="Host: Codex">
-  <img src="https://img.shields.io/badge/catalog-12_repositories-c5652a?style=flat-square" alt="Catalog: 12 repositories">
+  <img src="https://img.shields.io/badge/catalog-11_repositories-c5652a?style=flat-square" alt="Catalog: 11 repositories">
   <img src="https://img.shields.io/badge/default-report_only-555555?style=flat-square" alt="Default: report only">
 </p>
 <p align="center"><strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a></p>
@@ -21,12 +21,12 @@
 
 ---
 
-Security Team helps you answer **“Which security tools does this project actually need?”** It guides Codex to inspect the project, choose relevant methods and tools from a twelve-repository catalog, order the work, challenge findings, and produce one evidence-based report.
+Security Team helps you answer **“Which security tools does this project actually need?”** It guides Codex to inspect the project, choose relevant methods and tools from an eleven-repository catalog, order the work, challenge findings, and produce one evidence-based report.
 
 You describe the goal. Codex coordinates the work. Each selected tool gets a bounded role; irrelevant or unavailable tools are recorded with a reason.
 
 > [!NOTE]
-> This is an **instruction-based skill with setup helpers**, not a standalone scanner or an already integrated twelve-tool runtime. Selected upstream tools need their own prerequisites and compatible host integrations. Full end-to-end integration has not yet been tested.
+> This is an **instruction-based skill with setup helpers**, not a standalone scanner or an already integrated eleven-tool runtime. Selected upstream tools need their own prerequisites and compatible host integrations. Full end-to-end integration has not yet been tested.
 
 ## Quick start
 
@@ -43,16 +43,16 @@ Set-Location security-team
 & .\scripts\Install-Skill.ps1 -WhatIf
 & .\scripts\Install-Skill.ps1
 
-# Download the twelve upstream source repositories. No dependencies installed.
-& .\scripts\Get-Toolkit.ps1 -WhatIf
-& .\scripts\Get-Toolkit.ps1
+# Optional: install available specialist skills next to security-team.
+# Requires Python 3, Git and network access.
+& .\scripts\Install-Skill.ps1 -InstallAllSkills -WhatIf
+& .\scripts\Install-Skill.ps1 -InstallAllSkills
 ```
 
 Open your project in Codex and start with a plan:
 
 ```text
 $security-team assess this project and recommend the right security team.
-My toolkit is in Documents/Security-Toolkit.
 Identify relevant tools, missing prerequisites, and the review order.
 Plan only. Do not run scanners or edit source files.
 ```
@@ -72,13 +72,13 @@ The installer copies the complete skill to `~/.agents/skills/security-team`. It 
 | Decision | What happens |
 |---|---|
 | Understand the project | Identify the stack, entry points, sensitive data, trust boundaries and source revision. |
-| Choose the team | Consider all twelve repositories; record selected, redundant, not applicable, unavailable or approval-required roles. |
+| Choose the team | Consider all eleven repositories; record selected, redundant, not applicable, unavailable or approval-required roles. |
 | Bound the work | Give each check a scope, prerequisites, allowed actions and expected evidence. |
 | Challenge the findings | Trace claims through source, evaluate existing defenses and distinguish proof from uncertainty. |
 | Join the results | Deduplicate by root cause while preserving affected locations, tool provenance and coverage gaps. |
 | Fix when requested | Apply scoped changes, run relevant regression checks and revisit affected evidence. |
 
-A comprehensive audit expands relevant coverage. It does not launch twelve full orchestrators or count missing tools as completed checks.
+A comprehensive audit expands relevant coverage. It does not launch eleven full orchestrators or count missing tools as completed checks.
 
 ## Pipeline overview
 
@@ -89,7 +89,7 @@ A comprehensive audit expands relevant coverage. It does not launch twelve full 
 | Stage | Job | Evidence |
 |---|---|---|
 | **01 · Assess** | Map the project, permissions and installed capabilities. | `project-profile.md` |
-| **02 · Select** | Build the threat model, choose specialists and record all twelve selection decisions. | `audit-plan.md` |
+| **02 · Select** | Build the threat model, choose specialists and record all eleven selection decisions. | `audit-plan.md` |
 | **03 · Baseline** | Check relevant secrets, dependencies and common vulnerabilities. | Raw results and candidate findings |
 | **04 · Deep review** | Examine high-risk paths with the primary audit procedure and selected specialists. | Source traces and `coverage.json` |
 | **05 · Verify** | Challenge candidates. For a disputed claim, Claude Kit can help assess the evidence already collected. | Finding evidence and unresolved facts |
@@ -104,7 +104,7 @@ Independent read-only checks can run in parallel on the same source snapshot. Ru
 ```text
 Your project
   -> assess stack, scope and available capabilities
-  -> select relevant roles from all 12 repositories
+  -> select relevant roles from all 11 repositories
   -> model threats and order the checks
   -> baseline scans + deep review
   -> challenge findings and verify evidence
@@ -121,7 +121,6 @@ These repositories provide methods or tools, not independent decision authority.
 | Role | Repository | When it helps |
 |---|---|---|
 | Agent command protection | [CC Safety Net](https://github.com/kenryu42/cc-safety-net) | Guarding supported agent operations; separate from application audit coverage. |
-| Skill and plugin inspection | [AgentGuard](https://github.com/GoPlusSecurity/agentguard) | Reviewing toolkit trust and agent-related risks. |
 | Security coverage reference | [OWASP Security Skill](https://github.com/agamm/claude-code-owasp) | Relevant controls, review checklists and remediation guidance. |
 | Common vulnerability pass | [vbsec](https://github.com/tanviet12/vbsec) | A bounded early review of supported application stacks. |
 | Scanner evidence | [Ghost Security](https://github.com/ghostsecurity/skills) | Secrets, dependencies and optional dynamic validation. |
@@ -157,6 +156,12 @@ These are prompts for your coding agent, not terminal commands or implemented CL
 Request a report language explicitly if needed. The skill currently defaults to Vietnamese.
 
 ## Installation
+
+### Install specialist skills alongside Security Team
+
+The optional `-InstallAllSkills` switch downloads the pinned revisions of the eleven catalog repositories and copies the selected canonical skill directories into the same `.agents/skills` folder. Some repositories contain many skills; host-specific duplicates and test fixtures are excluded. When two sources use the same folder name, the first is selected and the later one is reported and skipped. Existing folders, including `security-team`, are skipped without checking their versions or overwriting them. Check the output for skips or errors. Use `-Destination` to choose the coordinator path and its parent skills folder.
+
+The pinned installation revisions have not all been reviewed for executable compatibility. This copies skill files only: it does not install dependencies or hooks, configure integrations, or execute scanners. Some skills need a full repository checkout, host-specific plugin, external tools or services. Their presence does not prove Codex can discover or run them. A failed download can leave the coordinator installed; a failed copy can leave a partial new directory to inspect before retrying. For complete source repositories, use the separate downloader below.
 
 ### Project-local installation
 
@@ -216,7 +221,7 @@ The script continues after individual clone failures and returns an error at the
 | Artifact | Purpose |
 |---|---|
 | `project-profile.md` | Stack, source snapshot, boundaries and scope assumptions. |
-| `audit-plan.md` | Selection decisions for all twelve repositories and task dependencies. |
+| `audit-plan.md` | Selection decisions for all eleven repositories and task dependencies. |
 | `coverage.json` | Completed, partial, blocked and skipped checks, with evidence. |
 | `findings.json` | Normalized findings, provenance, verification and remediation status. |
 | `REPORT.md` | Prioritized issues, unresolved leads, limitations and next actions. |
@@ -270,7 +275,7 @@ To remove the skill, verify and remove only its installed `security-team` direct
 & .\scripts\Test-Package.ps1
 ```
 
-The package checks cover structure, local links, the catalog and PowerShell syntax. Installer copy behavior, overwrite refusal, preview behavior and existing-directory manifest handling have been exercised. Live end-to-end integration of the twelve upstreams has **not** been tested. See [VALIDATION.md](VALIDATION.md) for the exact scope.
+The package checks cover structure, local links, the catalog and PowerShell syntax. Installer copy behavior, overwrite refusal, preview behavior and existing-directory manifest handling have been exercised. Live end-to-end integration of the eleven upstreams has **not** been tested. See [VALIDATION.md](VALIDATION.md) for the exact scope.
 
 This repository contains its own coordination instructions, setup helpers and documentation. Upstream source is not bundled. Each upstream retains its own license; no license has yet been selected for this repository's original content.
 
