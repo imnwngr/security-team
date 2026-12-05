@@ -1,5 +1,11 @@
 # Validation record
 
+## Eleven-repository catalog and optional skill installation — 2026-12-05
+
+- The 11 catalog entries matched the GitHub star list at the time of review. AgentGuard was removed from the current catalog and downloader; the historical checks below describe their original revision.
+- On Linux with PowerShell 7, Python 3 and Git, installed 169 skill directories from all 11 pinned sources into an isolated folder. The Anthropic and YesWeHack `triage` directories conflict; the latter was reported and skipped. A second run skipped existing directories and preserved a marker file. Both installer preview modes created no files; the default installer refused an overwrite.
+- This tests copying and conflict handling only. Codex discovery, native host compatibility, scanner execution and upstream dependencies were not tested. Some skills require resources from a full checkout.
+
 ## Twelve-repository catalog — 2026-11-18
 
 - `scripts/Test-Package.ps1` passed on PowerShell 7.5.4. It checked the skill frontmatter and invocation, 28 local Markdown links, 6 HTML links/assets, both SVGs, PowerShell syntax and matching repository identities across the catalog, both READMEs, prerequisites and an offline downloader manifest. In an isolated copy, removing Claude Kit from the downloader or replacing its URL in the Vietnamese table caused the expected failures.
