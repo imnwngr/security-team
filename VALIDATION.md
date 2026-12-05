@@ -1,5 +1,10 @@
 # Validation record
 
+## Distinct triage skills — 2026-12-05
+
+- Installed the pinned Anthropic and YesWeHack skills together as `finding-triage` and `report-triage` in a fresh temporary installation. Verified their frontmatter names, licenses, YesWeHack reference and bundled Anthropic checkpoint helper. The helper returned the expected absent-state response in an isolated working directory.
+- A focused offline test checks the name adaptation and helper/reference copies. Existing `triage` folders are retained on upgrade. Native Codex discovery and complete triage workflows remain unverified; the Anthropic smoke test needs a full harness checkout.
+
 ## Eleven-repository catalog and optional skill installation — 2026-12-05
 
 - The 11 catalog entries matched the GitHub star list at the time of review. AgentGuard was removed from the current catalog and downloader; the historical checks below describe their original revision.
