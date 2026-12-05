@@ -4,7 +4,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repos = @(
-    'kenryu42/cc-safety-net', 'GoPlusSecurity/agentguard',
+    'kenryu42/cc-safety-net',
     'agamm/claude-code-owasp', 'tanviet12/vbsec', 'ghostsecurity/skills',
     'cloudflare/security-audit-skill', 'trailofbits/skills', 'AgriciDaniel/pya',
     'codexstar69/bug-hunter', 'anthropics/defending-code-reference-harness',

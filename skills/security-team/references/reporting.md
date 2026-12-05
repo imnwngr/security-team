@@ -5,7 +5,7 @@ Use Vietnamese unless the user requests otherwise. Each run has its own output d
 ## Required artifacts
 
 - `project-profile.md`: target, source snapshot/dirty state, stack, attack surfaces, assumptions, environment and exclusions.
-- `audit-plan.md`: mode, selected tasks/dependencies, evidence-based selection status for all twelve repos, upstream paths/revisions, integration mode, pending prerequisites/permissions.
+- `audit-plan.md`: mode, selected tasks/dependencies, evidence-based selection status for all eleven repos, upstream paths/revisions, integration mode, pending prerequisites/permissions.
 - `coverage.json`: units with ID, scope, snapshot, method, task status (`planned`, `running`, `completed`, `partial`, `blocked`, `skipped`), checks performed, evidence paths and gaps. Completed means a scoped check completed, not that a unit is secure.
 - `findings.json`: normalized records as specified below. Preserve raw upstream results separately.
 - `REPORT.md`: executive result, prioritized confirmed issues, unresolved leads, hardening notes, coverage gaps, changes/tests, worker usage and pending approvals.
@@ -42,4 +42,4 @@ When Claude Kit is selected, record the upstream revision, the guidance used and
 
 ## Final completion gate
 
-Check that every selected task has a recorded outcome, all twelve selection decisions exist, confirmed findings have grounded evidence, tests are reported honestly and blockers remain visible. List missing dynamic validation separately from static review conclusions. Do not claim OWASP certification, complete security, or a clean pass merely because the finding count is zero. A coverage percentage requires an explicit denominator; otherwise report counts and scope descriptions.
+Check that every selected task has a recorded outcome, all eleven selection decisions exist, confirmed findings have grounded evidence, tests are reported honestly and blockers remain visible. List missing dynamic validation separately from static review conclusions. Do not claim OWASP certification, complete security, or a clean pass merely because the finding count is zero. A coverage percentage requires an explicit denominator; otherwise report counts and scope descriptions.

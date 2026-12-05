@@ -48,9 +48,9 @@ function Get-TableRepositories([string]$Path) {
     }
 }
 $repos = @(Get-TableRepositories (Join-Path $skillRoot 'references/catalog.md') | Sort-Object)
-if ($repos.Count -ne 12 -or ($repos | Sort-Object -Unique).Count -ne 12 -or
+if ($repos.Count -ne 11 -or ($repos | Sort-Object -Unique).Count -ne 11 -or
     $repos -cnotcontains 'yeswehack/claude-kit') {
-    throw 'Expected 12 distinct catalog repositories including yeswehack/claude-kit.'
+    throw 'Expected 11 distinct catalog repositories including yeswehack/claude-kit.'
 }
 foreach ($guide in @('README.md', 'README.vi.md', 'docs/prerequisites.md')) {
     $listed = @(Get-TableRepositories (Join-Path $root $guide) | Sort-Object)

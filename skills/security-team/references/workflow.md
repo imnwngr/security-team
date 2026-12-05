@@ -4,7 +4,7 @@
 
 | Stage | Prerequisite | Work | Exit evidence |
 |---|---|---|---|
-| 0. Readiness | Target is identified | Scope/snapshot, instructions, existing protection, installed capabilities, toolkit review | project-profile.md; all-twelve selection table |
+| 0. Readiness | Target is identified | Scope/snapshot, instructions, existing protection, installed capabilities, toolkit review | project-profile.md; all-eleven selection table |
 | 1. Model | Readiness | Entry points, trust boundaries, sensitive assets, abuse cases; choose relevant OWASP controls | audit-plan.md with prioritized coverage units |
 | 2. Baseline | Model; scanners ready | Independent secret/dependency scans and bounded common-code review; optional SBOM/config review | Raw redacted artifacts plus candidate findings |
 | 3. Deep review | Model; baseline evidence when relevant | Cloudflare procedure; selected Trail of Bits specialists; relevant artifact modules | Coverage units, source traces, new candidates |
