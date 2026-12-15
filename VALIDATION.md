@@ -1,5 +1,12 @@
 # Validation record
 
+## Python detection fix — 2026-12-15
+
+- Replaced discovery-only Python selection and the local duplicate-`python` workaround with the same resolver used by Design Team. It executes a Python 3.7+ probe through `python`, `python3`, then `py -3`, skipping unusable commands and preserving executable paths and launcher arguments. Python 3.7 is the minimum needed by the installers' standard-library calls; no Store alias setting changes are needed when a compatible interpreter is available.
+- `scripts/Test-Package.ps1` now includes `scripts/Test-PythonDetection.ps1`. The regression suite requires Python 3.7+, PowerShell and Git, with no additional dependencies or network access. It exercises the real probe and temporary command fixtures for broken Store aliases, failed launches, invalid output, nonzero exits, Python 3.6 rejection, fallback order, spaced paths, launcher arguments and missing interpreters. It also checks both installer branches, preview behavior, existing coordinator preservation, overwrite refusal and coordinator-only installation.
+- On Windows with PowerShell 7.5.4 and Python 3.15.2, package validation and all 16 Python detection checks passed. The existing offline Python unittest passed, and the actual `-InstallAllSkills -WhatIf` preview listed all 11 pinned repositories without downloading them. Tests install only into a unique temporary workspace and simulate upstream copying; global installed skills are not modified.
+- The resolver is identical to Design Team's implementation and uses portable PowerShell command discovery and argument splatting. Linux and macOS runtime execution remains unverified in this session. Windows PowerShell 5.1 was previously blocked by its execution policy; no policy or system settings were changed. Full upstream downloads and third-party workflows were not run.
+
 ## Distinct triage skills — 2026-12-05
 
 - Installed the pinned Anthropic and YesWeHack skills together as `finding-triage` and `report-triage` in a fresh temporary installation. Verified their frontmatter names, licenses, YesWeHack reference and bundled Anthropic checkpoint helper. The helper returned the expected absent-state response in an isolated working directory.

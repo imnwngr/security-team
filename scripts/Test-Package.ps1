@@ -93,3 +93,5 @@ Test-DownloaderCatalog
 Write-Output "PASS: frontmatter, $linkCount Markdown links, $htmlLinkCount HTML assets/links, $($images.Count) SVGs, $($repos.Count) catalog entries matched in both READMEs and prerequisites, PowerShell syntax and invocation metadata."
 Write-Output 'PASS: offline downloader manifest matches the catalog.'
 Write-Output 'This structural check is not a YAML schema validator or an end-to-end security audit.'
+
+& (Join-Path $PSScriptRoot 'Test-PythonDetection.ps1')

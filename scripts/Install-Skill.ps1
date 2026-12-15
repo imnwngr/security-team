@@ -15,12 +15,12 @@ if ($target -eq $source -or $target.StartsWith("$source$separator", [StringCompa
     throw 'Choose a destination outside the source skill directory.'
 }
 if ($InstallAllSkills) {
-    $python = Get-Command python3 -ErrorAction SilentlyContinue
-    if (!$python) { $python = Get-Command python -ErrorAction SilentlyContinue }
-    if (!$python) { throw 'Python 3 is required to install all skills.' }
+    . (Join-Path $PSScriptRoot 'Resolve-Python.ps1')
+    $python = Resolve-Python
+    $pythonArguments = @($python.Arguments)
     if (!(Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is required to install all skills.' }
     if ($WhatIfPreference) {
-        & $python.Source (Join-Path $PSScriptRoot 'install-skills.py') $target --preview
+        & $python.Executable @pythonArguments (Join-Path $PSScriptRoot 'install-skills.py') $target --preview
         if ($LASTEXITCODE -ne 0) { throw 'Could not preview skill installation.' }
         return
     }
@@ -34,6 +34,6 @@ if (!(Test-Path -LiteralPath $target) -and $PSCmdlet.ShouldProcess($target, 'Cop
     Write-Output "Skipped ${target}: already exists (version not checked)"
 }
 if ($InstallAllSkills -and $PSCmdlet.ShouldProcess((Split-Path -Parent $target), 'Copy pinned skill directories')) {
-    & $python.Source (Join-Path $PSScriptRoot 'install-skills.py') $target
+    & $python.Executable @pythonArguments (Join-Path $PSScriptRoot 'install-skills.py') $target
     if ($LASTEXITCODE -ne 0) { throw 'Skill installation failed; existing skills were not replaced.' }
 }
