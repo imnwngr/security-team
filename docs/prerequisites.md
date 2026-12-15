@@ -46,7 +46,9 @@ Independent read-only checks may run in parallel when they use the same source s
 From the Security Team checkout:
 
 ```powershell
+# Optional package check. Requires Git and Python 3.7+.
 & .\scripts\Test-Package.ps1
+
 & .\scripts\Get-Toolkit.ps1 -WhatIf
 & .\scripts\Get-Toolkit.ps1 -Destination 'D:\Security-Toolkit'
 ```

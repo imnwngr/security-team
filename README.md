@@ -38,13 +38,15 @@ Run in PowerShell:
 git clone https://github.com/imnwngr/security-team.git
 Set-Location security-team
 
-# Validate the package, preview the install, then install the skill.
+# Optional package check. Requires Git and Python 3.7+.
 & .\scripts\Test-Package.ps1
+
+# Preview and install the coordinator without Python.
 & .\scripts\Install-Skill.ps1 -WhatIf
 & .\scripts\Install-Skill.ps1
 
 # Optional: install available specialist skills next to security-team.
-# Requires Python 3, Git and network access.
+# Both commands require Git and Python 3.7+. Only the installation needs network access.
 & .\scripts\Install-Skill.ps1 -InstallAllSkills -WhatIf
 & .\scripts\Install-Skill.ps1 -InstallAllSkills
 ```
@@ -281,7 +283,7 @@ To remove the skill, verify and remove only its installed `security-team` direct
 & .\scripts\Test-Package.ps1
 ```
 
-The package checks cover structure, local links, the catalog and PowerShell syntax. Installer copy behavior, overwrite refusal, preview behavior and existing-directory manifest handling have been exercised. Live end-to-end integration of the eleven upstreams has **not** been tested. See [VALIDATION.md](VALIDATION.md) for the exact scope.
+Package validation requires Git and Python 3.7+. It checks structure, local links, the catalog, PowerShell syntax and Python detection. Installer copy behavior, overwrite refusal, preview behavior and existing-directory manifest handling have been exercised. Live end-to-end integration of the eleven upstreams has **not** been tested. See [VALIDATION.md](VALIDATION.md) for the exact scope.
 
 This repository contains its own coordination instructions, setup helpers and documentation. Upstream source is not bundled. Each upstream retains its own license; no license has yet been selected for this repository's original content.
 

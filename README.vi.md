@@ -26,7 +26,7 @@ Yêu cầu ban đầu: **Git**, **PowerShell** và **Codex có quyền đọc pr
 git clone https://github.com/imnwngr/security-team.git
 Set-Location security-team
 
-# Kiểm tra bộ skill trước khi cài.
+# Kiểm tra gói nếu muốn. Bước này cần Git và Python 3.7+.
 & .\scripts\Test-Package.ps1
 
 # Xem trước, sau đó cài skill cho tài khoản hiện tại.
@@ -34,7 +34,7 @@ Set-Location security-team
 & .\scripts\Install-Skill.ps1
 
 # Tùy chọn: cài các skill chuyên biệt cạnh security-team.
-# Cần Python 3, Git và kết nối mạng.
+# Cả hai lệnh cần Git và Python 3.7+. Chỉ bước cài đặt cần kết nối mạng.
 & .\scripts\Install-Skill.ps1 -InstallAllSkills -WhatIf
 & .\scripts\Install-Skill.ps1 -InstallAllSkills
 ```
@@ -119,7 +119,7 @@ Có PowerShell 7 trên macOS/Linux thì có thể chạy script bằng `pwsh -Fi
 
 ## Các thành phần cần thiết sau khi khảo sát
 
-**Không cần cài cả 12 bộ để bắt đầu.** Cài skill điều phối trước, tải source tham khảo khi cần, rồi để skill lập danh sách prerequisite theo project. Mỗi bản upstream có thể đổi cách cài; đọc README của commit đã tải trước khi thực thi.
+**Không cần cài cả 11 bộ để bắt đầu.** Cài skill điều phối trước, tải source tham khảo khi cần, rồi để skill lập danh sách prerequisite theo project. Mỗi bản upstream có thể đổi cách cài; đọc README của commit đã tải trước khi thực thi.
 
 | Repo | Vai trò | Chuẩn bị khi được chọn |
 |---|---|---|
@@ -176,9 +176,9 @@ flowchart TD
 
 </details>
 
-Codex điều phối một hàng đợi công việc. Các repo cung cấp phương pháp/công cụ cho từng giai đoạn; không khởi chạy 12 bộ điều phối đầy đủ lồng nhau. Việc xét đủ 12 luôn được ghi trong kế hoạch, nhưng kỹ thuật không phù hợp sẽ được bỏ qua có lý do.
+Codex xem xét cả 11 repo khi lập kế hoạch, chọn các phương pháp và công cụ phù hợp cho từng giai đoạn, rồi ghi rõ lý do bỏ qua các lựa chọn còn lại.
 
-Khi một nhận định cần đối chiếu với bằng chứng đã thu thập, Codex có thể chọn `gotchas` cho đúng loại lỗi. Dùng `write` để soạn phần mô tả một phát hiện đã xác nhận hoặc `triage` để rà soát bản thảo theo phạm vi chương trình. Kết luận về bản thảo được ghi riêng với trạng thái của phát hiện. Cách tích hợp này chỉ đọc Markdown và không cần hook hay lệnh của Claude Code. Xem [hướng dẫn chọn Claude Kit](skills/security-team/references/claude-kit.md).
+Khi một nhận định cần đối chiếu với bằng chứng đã thu thập, Codex có thể chọn `gotchas` cho đúng loại lỗi. Dùng `write` để soạn phần mô tả một phát hiện đã xác nhận hoặc `report-triage` (tên gốc trong Claude Kit là `triage`) để rà soát bản thảo theo phạm vi chương trình. Kết luận về bản thảo được ghi riêng với trạng thái của phát hiện. Cách tích hợp này chỉ đọc Markdown và không cần hook hay lệnh của Claude Code. Xem [hướng dẫn chọn Claude Kit](skills/security-team/references/claude-kit.md).
 
 ### Các cách gọi thường dùng
 
@@ -234,6 +234,6 @@ Trước khi cập nhật repo, kiểm tra `git status`; khi không có thay đ�
 
 ## Kiểm tra và giới hạn
 
-Chạy `scripts/Test-Package.ps1` để kiểm tra cấu trúc, liên kết và danh mục. Xem [VALIDATION.md](VALIDATION.md) cho kết quả thực tế và [validation-scenarios.md](validation-scenarios.md) cho các ca nghiệm thu hành vi.
+Dùng Git và Python 3.7+ để chạy `scripts/Test-Package.ps1`. Script kiểm tra cấu trúc, liên kết, danh mục và cách chọn trình thông dịch Python. Xem [VALIDATION.md](VALIDATION.md) cho kết quả thực tế và [validation-scenarios.md](validation-scenarios.md) cho các ca nghiệm thu hành vi.
 
 Chưa kiểm thử end-to-end cả 11 upstream trên project thật. Danh mục là mô tả từ tài liệu, không phải chứng nhận chất lượng. Repo này không chứa source bên thứ ba và không có quan hệ đại diện chính thức với các tác giả upstream. Giấy phép của mỗi upstream áp dụng riêng. Repo hiện chưa chọn giấy phép phân phối cho phần nội dung riêng.
